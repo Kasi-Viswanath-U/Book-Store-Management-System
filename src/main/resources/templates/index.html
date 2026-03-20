@@ -1,0 +1,121 @@
+<!--  <! DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Home</title>
+<link rel="stylesheet" type="text/css" th:href="@{/css/bookcatalog.css}" />
+<script type="text/javascript" src=""></script>
+</head>
+<body>
+	<div th:insert="fragments/header::header"></div>
+	<main>
+		<div>
+			<form th:action="@{/addbook}" method="post" th:object="${book}">
+				<table align="center">
+					<tr>
+						<td>Book Name</td>
+						<td><input type="text" th:field="*{name}"></td>
+					</tr>
+					<tr>
+						<td>Publisher</td>
+						<td><input type="text" th:field="*{publisher}"></td>
+					</tr>
+					<tr>
+						<td>Author</td>
+						<td><input type="text" th:field="*{author}"></td>
+					</tr>
+					<tr>
+						<td>ISBN</td>
+						<td><input type="text" th:field="*{isbn}"></td>
+					</tr>
+					<tr>
+						<td>Total Quantity</td>
+						<td><input type="text" th:field="*{qty}"></td>
+					</tr>
+					<tr>
+						<td></td>
+						<td><input type="submit" value="Save"></td>
+					</tr>
+				</table>
+			</form>
+			<div>
+				<a th:href="@{/allbooks}">All Books List</a>
+			</div>
+		</div>
+	</main>
+	<div th:insert="fragments/footer::footer"></div>
+</body>
+</html>-->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Home</title>
+    <link rel="stylesheet" type="text/css" media="all" th:href="@{/css/bookcatalog.css}" />
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div th:replace="fragments/header :: header"></div>
+
+    <main>
+        <div>
+            <form th:action="@{/addbook}" method="post" th:object="${book}">
+                <table align="center">
+                    <tr>
+                        <td>Book Name</td>
+                        <td><input type="text" th:field="*{name}" required></td>
+                    </tr>
+                    <tr>
+                        <td>Publisher</td>
+                        <td><input type="text" th:field="*{publisher}" required></td>
+                    </tr>
+                    <tr>
+                        <td>Author</td>
+                        <td><input type="text" th:field="*{author}" required></td>
+                    </tr>
+                    <tr>
+                        <td>ISBN</td>
+                        <td><input type="text" th:field="*{isbn}" required></td>
+                    </tr>
+                    <tr>
+                        <td>Total Quantity</td>
+                        <td><input type="number" th:field="*{qty}" required></td>
+                    </tr>
+                    <tr>
+                        <td></td>
+                        <td><input type="submit" value="Save"></td>
+                    </tr>
+                </table>
+            </form>
+            
+         
+
+           <div style="text-align:center; margin-top:10px;">
+                <a th:href="@{/allbooks}">All Books List</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>

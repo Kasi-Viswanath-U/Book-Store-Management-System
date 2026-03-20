@@ -1,0 +1,15 @@
+spring:
+  application:
+    name: Books-Catalog
+
+  datasource:
+    url: jdbc:mysql://localhost:8080/cbitjfs03
+    username: root
+    password: 040702
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+

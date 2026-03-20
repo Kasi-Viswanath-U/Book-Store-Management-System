@@ -1,0 +1,44 @@
+<!--<! DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<link rel="stylesheet" type="text/css" th:href="@{/css/bookcatalog.css}" />
+</head>
+<body>
+<div th:insert="fragments/header :: header"></div>
+<main>
+<h3>Book is not added,some problem occurred</h3><br><br>
+<a th:href="@{/}">Try Again</a>
+</main>
+<div th:insert="fragments/footer :: footerr"></div>
+</body>
+</html>-->
+
+
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Add Failed</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/bookcatalog.css}" />
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div th:replace="fragments/header :: header"></div>
+
+    <main>
+        <h3>Book is not added, some problem occurred.</h3>
+        <br><br>
+        <a th:href="@{/}">Try Again</a>
+    </main>
+
+    <!-- Footer -->
+    <div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>

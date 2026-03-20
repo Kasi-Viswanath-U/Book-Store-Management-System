@@ -1,0 +1,95 @@
+<!-- -<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<link rel="stylesheet" type="text/css" th:href="@{/css/bookcatalog.css}" />
+</head>
+<body>
+	<div th:insert="fragments/header :: header"></div>
+	<main>
+		<table align="center" border="1">
+			<tr>
+				<td>Id</td>
+				<td>Name</td>
+				<td>Publisher</td>
+				<td>Author</td>
+				<td>ISBN</td>
+				<td>Qty</td>
+				<td>Action</td>
+			</tr>
+			<tr th:each="b:${bookList}">
+				<td th:text="${b.id}"></td>
+				<td th:text="${b.name}"></td>
+				<td th:text="${b.publisher}"></td>
+				<td th:text="${b.author}"></td>
+				<td th:text="${b.isbn}"></td>
+				<td th:text="${b.qty}"></td>
+				<td><a th:href="@{/update?id={id}(id=${b.id})}">Update</a>&nbsp;&nbsp;<a th:href="@{/delete?id={id}(id=${b.id})}">Delete</a></td>
+			</tr>
+			<tr>
+				<td><a th:href="@{/}">Add Book</a></td>
+			</tr>
+		</table>
+	</main>
+	<div th:insert="fragments/footer :: footer"></div>
+</body>
+</html> -->
+
+
+
+
+
+
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Books List</title>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/bookcatalog.css}" />
+</head>
+
+<body>
+
+    <!-- Header -->
+    <div th:replace="fragments/header :: header"></div>
+
+    <main>
+        <table align="center" border="1">
+            <tr>
+                <th>Id</th>
+                <th>Name</th>
+                <th>Publisher</th>
+                <th>Author</th>
+                <th>ISBN</th>
+                <th>Qty</th>
+                <th>Action</th>
+            </tr>
+
+            <tr th:each="b : ${bookList}">
+                <td th:text="${b.id}"></td>
+                <td th:text="${b.name}"></td>
+                <td th:text="${b.publisher}"></td>
+                <td th:text="${b.author}"></td>
+                <td th:text="${b.isbn}"></td>
+                <td th:text="${b.qty}"></td>
+                <td>
+                    <a th:href="@{/update(id=${b.id})}">Update</a>
+                    &nbsp;&nbsp;
+                    <a th:href="@{/delete(id=${b.id})}">Delete</a>
+                </td>
+            </tr>
+
+            <tr>
+                <td colspan="7" align="center">
+                    <a th:href="@{/}">Add Book</a>
+                </td>
+            </tr>
+        </table>
+    </main>
+
+    <!-- Footer -->
+    <div th:replace="fragments/footer :: footer"></div>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+<! DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<link rel="stylesheet" type="text/css" th:href="@{/css/bookcatalog.css}" />
+</head>
+<body>
+<div th:insert="fragments/header :: header"></div>
+<main>
+<h3>Book has been added successfully</h3><br><br>
+<a th:href="@{/}">Add More Books</a>
+</main>
+<div th:insert="fragments/footer :: footer"></div>
+</body>
+</html>
